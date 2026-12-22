@@ -54,7 +54,7 @@ export const TOOL_DESCRIPTION = `Keep a todo list for the current session. The u
 
 Use it for work with several distinct steps, or when the user gives you several tasks at once. Skip it for a single step, a question, or a quick look at some files.
 
-The list belongs to this session and starts empty. `write` replaces the whole list, so send every item each time; `read` returns it. Each item has an id, a short title, a description, and a status:
+The list belongs to this session and starts empty. "write" replaces the whole list, so send every item each time; "read" returns it. Each item has an id, a short title, a description, and a status:
 - not-started: not begun
 - in-progress: being worked on now (several may be, e.g. with parallel sub-agents)
 - completed: done
