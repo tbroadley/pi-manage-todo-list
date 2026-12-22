@@ -50,35 +50,16 @@ export type ManageTodoListInput = Static<typeof ManageTodoListParams>;
 
 // --- Tool Description ---
 
-export const TOOL_DESCRIPTION = `Manage a structured todo list to track progress and plan tasks throughout your coding session. Use this tool VERY frequently to ensure task visibility and proper planning.
+export const TOOL_DESCRIPTION = `Keep a todo list for the current session. The user sees it in a widget, so it shows them what you plan to do and how far you have got.
 
-When to use this tool:
-- Complex multi-step work requiring planning and tracking
-- When user provides multiple tasks or requests (numbered/comma-separated)
-- After receiving new instructions that require multiple steps
-- BEFORE starting work on any todo (mark as in-progress)
-- IMMEDIATELY after completing each todo (mark completed individually)
-- When breaking down larger tasks into smaller actionable steps
-- To give users visibility into your progress and planning
+Use it for work with several distinct steps, or when the user gives you several tasks at once. Skip it for a single step, a question, or a quick look at some files.
 
-When NOT to use:
-- Single, trivial tasks that can be completed in one step
-- Purely conversational/informational requests
-- When just reading files or performing simple searches
+The list belongs to this session and starts empty. `write` replaces the whole list, so send every item each time; `read` returns it. Each item has an id, a short title, a description, and a status:
+- not-started: not begun
+- in-progress: being worked on now (several may be, e.g. with parallel sub-agents)
+- completed: done
 
-CRITICAL workflow:
-1. Plan tasks by writing todo list with specific, actionable items
-2. Mark todo(s) as in-progress before starting work
-3. Complete the work for that specific todo
-4. Mark that todo as completed IMMEDIATELY
-5. Move to next todo and repeat
-
-Todo states:
-- not-started: Todo not yet begun
-- in-progress: Currently working (multiple allowed for parallel work/subagents)
-- completed: Finished successfully
-
-IMPORTANT: Mark todos completed as soon as they are done. Do not batch completions.`;
+Update an item's status when you start it and again when you finish it, rather than several at the end, so the panel stays accurate.`;
 
 // --- Tool Factory ---
 
